@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.95);
+  background-color: #0F172A;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+}
+
+.font-display {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+@layer components {
+  .panel {
+    @apply bg-dark-700/80 backdrop-blur-md border border-dark-500/50 rounded-lg;
+  }
+  
+  .panel-header {
+    @apply px-4 py-3 border-b border-dark-500/30 font-semibold text-white/90;
+  }
+  
+  .panel-body {
+    @apply p-4;
+  }
+  
+  .btn-primary {
+    @apply px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded transition-all duration-200 hover:shadow-glow;
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 bg-dark-600 hover:bg-dark-500 text-white/80 rounded border border-dark-400/50 transition-all duration-200;
+  }
+  
+  .data-card {
+    @apply bg-dark-600/50 border border-dark-500/30 rounded-lg p-4 hover:border-primary-500/50 transition-all duration-300;
+  }
+  
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #4E5969 #1D2129;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #1D2129;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #4E5969;
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #86909C;
+  }
+}
+
+.canvas-container {
+  width: 100%;
+  height: 100%;
+}
+
+.status-glow-idle {
+  box-shadow: 0 0 10px rgba(15, 198, 194, 0.6);
+}
+
+.status-glow-running {
+  box-shadow: 0 0 10px rgba(22, 93, 255, 0.6);
+}
+
+.status-glow-error {
+  box-shadow: 0 0 10px rgba(245, 63, 63, 0.6);
+}
+
+.status-glow-charging {
+  box-shadow: 0 0 10px rgba(255, 125, 0, 0.6);
+}
+
+@keyframes blink {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0.3;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s ease-in-out infinite;
+}
